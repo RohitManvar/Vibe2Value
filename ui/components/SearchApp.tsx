@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, ChevronDown, Search } from "lucide-react";
+import { Bookmark, ChevronDown, Play, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { INTRO_REPLAY } from "@/lib/intro";
@@ -275,10 +275,12 @@ export default function SearchApp({ meta }: { meta: MetaResponse }) {
         )}
       </main>
 
-      <footer className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line py-8 text-[15px] text-muted">
+      <footer className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-8 text-[15px] text-muted">
         <p>Demo catalog of {meta.total} sample creators. Names and sales figures are not real people or accounts.</p>
-        <div className="flex gap-6">
-          <button onClick={() => window.dispatchEvent(new Event(INTRO_REPLAY))} className="underline underline-offset-4 hover:text-ink">Replay intro</button>
+        <div className="flex items-center gap-6">
+          <button onClick={() => window.dispatchEvent(new Event(INTRO_REPLAY))} className="flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 font-medium text-ink hover:border-muted">
+            <Play size={16} /> Watch intro
+          </button>
           <a href="https://github.com/RohitManvar/Vibe2Value" className="underline underline-offset-4 hover:text-ink">Source code</a>
         </div>
       </footer>
