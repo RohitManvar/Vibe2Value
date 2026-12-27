@@ -37,7 +37,7 @@ Browser ── Next.js on Vercel ── /api/search
 
 ## Run it
 
-Needs Node 22.18 or later.
+Needs Node 22 (22.18 or later).
 
 ```bash
 cd ui
