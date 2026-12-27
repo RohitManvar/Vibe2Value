@@ -33,7 +33,8 @@ User Query (natural language)
   │              + brand_affinity (max 0.05 bonus)          │
   │                                                         │
   │  HARD CONSTRAINT:                                       │
-  │    GMV = 0       → score × 0.25  (near-zero ranking)   │
+  │    Creators with sales always rank above those without  │
+  │    GMV = 0       → score × 0.25                        │
   │    GMV < $1,000  → score × 0.60  (soft penalty)        │
   └─────────────────────────────────────────────────────────┘
        │

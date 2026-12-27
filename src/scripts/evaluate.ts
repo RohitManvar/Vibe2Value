@@ -33,7 +33,7 @@ async function main() {
       limit: 20,
     });
 
-    // Check hard constraint: no zero-GMV creator should rank above a high-GMV creator
+    // Check hard constraint: no zero-GMV creator should rank above one with sales
     let constraintOk = true;
     for (let i = 0; i < response.results.length; i++) {
       for (let j = i + 1; j < response.results.length; j++) {
@@ -42,7 +42,7 @@ async function main() {
         if (!higher || !lower) continue;
         if (
           higher.metrics.total_gmv_30d === 0 &&
-          lower.metrics.total_gmv_30d > 5000
+          lower.metrics.total_gmv_30d > 0
         ) {
           constraintOk = false;
           break;

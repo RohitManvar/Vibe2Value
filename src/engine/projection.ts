@@ -1,6 +1,6 @@
 import { query } from "../db/connection.js";
 import { embed } from "../embedding/index.js";
-import { normalizeProjectedScore } from "./performance.js";
+import { compareCreators, normalizeProjectedScore } from "./performance.js";
 import { DEFAULT_WEIGHTS, ZERO_GMV_PENALTY } from "../config/index.js";
 import type {
   CreatorRecord,
@@ -22,8 +22,8 @@ import type {
  *       a. semantic_score  = cosine similarity (from pgvector)
  *       b. projected_score = normalized pre-computed score (60-100 → 0-1)
  *    4. final_score = 0.40 * semantic + 0.60 * projected
- *    5. HARD CONSTRAINT: zero-GMV creators get 0.25x penalty
- *    6. Re-rank by final_score DESC
+ *    5. Zero-GMV creators get a 0.25x penalty
+ *    6. HARD CONSTRAINT: creators with sales rank first, then by final_score DESC
  */
 
 const CANDIDATE_MULTIPLIER = 5;
@@ -167,7 +167,7 @@ export async function search(input: SearchQuery): Promise<SearchResponse> {
   });
 
   // Step 5: Sort and assign ranks
-  scored.sort((a, b) => b.scores.final_score - a.scores.final_score);
+  scored.sort(compareCreators);
 
   const results = scored.slice(0, limit).map((item, idx) => ({
     ...item,
@@ -267,7 +267,7 @@ export async function searchRRF(input: SearchQuery): Promise<SearchResponse> {
     };
   });
 
-  scored.sort((a, b) => b.scores.final_score - a.scores.final_score);
+  scored.sort(compareCreators);
 
   const results = scored.slice(0, limit).map((item, idx) => ({
     ...item,
