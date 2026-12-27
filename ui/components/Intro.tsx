@@ -6,7 +6,10 @@ import { INTRO_REPLAY, INTRO_SCRIPT, INTRO_SEEN } from "@/lib/intro";
 const BRIEF = "calm, minimal home creator";
 const CAPTIONS = ["Describe the creator you want.", "We find the ones who fit.", "The best sellers rise to the top."];
 
-/** Seconds at which each beat starts. */
+/** Playback speed. Lower is slower: 0.75 makes the intro about 9 seconds long. */
+const SPEED = 0.75;
+
+/** Seconds at which each beat starts, at speed 1. */
 const FIND = 2.1;
 const RANK = 3.7;
 const SORT = 4.5;
@@ -97,7 +100,7 @@ export default function Intro() {
 
     const draw = (now: number) => {
       start ||= now;
-      const t = (now - start) / 1000;
+      const t = ((now - start) / 1000) * SPEED;
       const exit = skippedAt === null ? (t - LEAVE) / (END - LEAVE) : (now - skippedAt) / 400;
       if (exit >= 1) return finish();
 

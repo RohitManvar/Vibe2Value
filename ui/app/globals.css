@@ -106,9 +106,9 @@ input[type="range"].balance::-moz-range-thumb {
   overflow: hidden;
   background: var(--ground);
   /* If scripts never arrive, the page must still open. */
-  animation: intro-failsafe 0.3s 12s forwards;
+  animation: intro-failsafe 0.3s 16s forwards;
 }
-.intro-caption { animation: intro-caption 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.intro-caption { animation: intro-caption 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .intro-caret { animation: intro-caret 0.9s steps(1) infinite; }
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-caption { from { opacity: 0; transform: translateY(14px); } }
