@@ -1,6 +1,7 @@
 /**
- * Puts the embedding model in ui/models so searches never download anything.
- * Runs before `next build`; does nothing if the files are already there.
+ * Downloads the embedding model into ui/models. The model is committed, so that
+ * builds and searches need no outside service. Run this only to replace it:
+ * delete ui/models, set MODEL_REVISION, then run `npm run catalog`.
  */
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";

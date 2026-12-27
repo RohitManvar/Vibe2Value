@@ -14,7 +14,7 @@ Describe the creator you need in plain words and get a list ranked by **how well
 - **Saves a shortlist** you can compare and export as CSV.
 - **Shares by link.** The address bar always holds the whole search.
 
-The embedding model runs inside the app. There is no AI API, no key and no usage bill.
+The embedding model is in this repository (23 MB) and runs inside the app. There is no AI API, no key and no usage bill.
 
 ## How ranking works
 
@@ -42,7 +42,7 @@ Needs Node 22 (22.18 or later).
 ```bash
 cd ui
 npm install
-npm run dev      # http://localhost:5173, downloads the 23 MB model the first time
+npm run dev      # http://localhost:5173
 ```
 
 | Command (in `ui/`) | What it does |

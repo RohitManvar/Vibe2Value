@@ -6,8 +6,6 @@
     "dev": "next dev -p 5173",
     "build": "next build",
     "start": "next start -p 8181",
-    "predev": "node scripts/fetch-model.mjs",
-    "prebuild": "node scripts/fetch-model.mjs",
     "catalog": "node scripts/fetch-model.mjs && node scripts/build-catalog.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
