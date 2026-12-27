@@ -25,7 +25,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={schibsted.variable}>
+    // The intro script sets data-intro here before React starts.
+    <html lang="en" className={schibsted.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

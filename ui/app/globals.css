@@ -94,3 +94,22 @@ input[type="range"].balance::-moz-range-thumb {
   @keyframes sheet-in { from { transform: translateX(32px); opacity: 0; } }
   .bar, .dot { transition: width 0.3s ease, cx 0.3s ease, cy 0.3s ease, r 0.12s ease; }
 }
+
+/* The intro covers the page only while <html data-intro="on">. */
+.intro { display: none; }
+[data-intro="on"] { overflow: hidden; }
+[data-intro="on"] .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: var(--ground);
+  /* If scripts never arrive, the page must still open. */
+  animation: intro-failsafe 0.3s 12s forwards;
+}
+.intro-caption { animation: intro-caption 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.intro-caret { animation: intro-caret 0.9s steps(1) infinite; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-caption { from { opacity: 0; transform: translateY(14px); } }
+@keyframes intro-caret { 50% { opacity: 0; } }
