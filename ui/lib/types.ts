@@ -1,89 +1,39 @@
-export interface CreatorMetrics {
-  follower_count: number;
-  total_gmv_30d: number;
-  avg_views_30d: number;
-  engagement_rate: number;
-  gpm: number;
-  demographics: {
-    major_gender: string;
-    gender_pct: number;
-    age_ranges: string[];
-  };
-}
+import { z } from "zod";
+import type { RankedCreator } from "./ranking";
 
-export interface RankedCreator {
-  username: string;
-  bio: string;
-  content_style_tags: string[];
-  projected_score: number;
-  metrics: CreatorMetrics;
-  platform: string;
-  region: string;
-  category: string;
-  scores: {
-    semantic_score: number;
-    projected_score: number;
-    final_score: number;
-  };
-  rank: number;
-}
+export type { BrandProfile, Creator, RankedCreator, Scores } from "./ranking";
 
-export interface BrandProfile {
-  id: string;
-  label: string;
-  industries: string[];
-  target_audience: { gender: string; age_ranges: string[] };
-  gmv: number;
-}
+/** Filter value for creators whose platform or region is not in the source data. */
+export const UNLISTED = "unlisted";
+export const MAX_RESULTS = 60;
+
+const list = z.array(z.string().max(40)).max(30).default([]);
+
+export const searchRequest = z.object({
+  query: z.string().trim().min(2, "Describe the creator in at least two characters.").max(300, "Keep the brief under 300 characters."),
+  brand: z.enum(["brand_smart_home", "brand_active_life", "brand_glow_beauty"]).optional(),
+  method: z.enum(["weighted", "rrf"]).default("weighted"),
+  sales_weight: z.number().min(0).max(1).default(0.6),
+  platforms: list,
+  regions: list,
+  categories: list,
+  limit: z.number().int().min(1).max(MAX_RESULTS).default(20),
+});
+export type SearchRequest = z.infer<typeof searchRequest>;
 
 export interface SearchResponse {
   results: RankedCreator[];
-  query: string;
+  /** How many creators matched, not how many were returned. */
   total: number;
+  query: string;
   latency_ms: number;
+  engine: "local" | "pgvector";
 }
 
+export interface Facet { value: string; count: number }
 export interface MetaResponse {
   total: number;
-  platforms: { value: string; count: number }[];
-  regions: { value: string; count: number }[];
-  categories: { value: string; count: number }[];
+  platforms: Facet[];
+  regions: Facet[];
+  categories: Facet[];
 }
-
-export const BRAND_PROFILES: Record<string, BrandProfile> = {
-  brand_smart_home: {
-    id: "brand_smart_home",
-    label: "Smart Home",
-    industries: ["Home"],
-    target_audience: { gender: "FEMALE", age_ranges: ["25-34", "35-44"] },
-    gmv: 75000,
-  },
-  brand_active_life: {
-    id: "brand_active_life",
-    label: "Active Life",
-    industries: ["Sports & Outdoors", "Health"],
-    target_audience: { gender: "MALE", age_ranges: ["18-24", "25-34"] },
-    gmv: 50000,
-  },
-  brand_glow_beauty: {
-    id: "brand_glow_beauty",
-    label: "Glow Beauty",
-    industries: ["Beauty", "Fashion"],
-    target_audience: { gender: "FEMALE", age_ranges: ["18-24", "25-34"] },
-    gmv: 60000,
-  },
-};
-
-export const PLATFORM_ICONS: Record<string, string> = {
-  instagram: "IG",
-  tiktok: "TT",
-  youtube: "YT",
-  twitter: "TW",
-};
-
-export const PLATFORM_COLORS: Record<string, string> = {
-  instagram: "#e1306c",
-  tiktok: "#010101",
-  youtube: "#ff0000",
-  twitter: "#1da1f2",
-};

@@ -8,8 +8,8 @@ let pool: Pool | null = null;
 export function getPool(): Pool {
   if (!pool) {
     pool = new Pool({
-      connectionString: DB_CONFIG.connectionString,
-      ssl: { rejectUnauthorized: false },
+      ...DB_CONFIG,
+      connectionTimeoutMillis: 5000,
     });
   }
   return pool;

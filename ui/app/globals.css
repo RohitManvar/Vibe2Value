@@ -1,159 +1,96 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @import "tailwindcss";
 
 :root {
-  --bg:        #06060f;
-  --bg2:       #0d0d1a;
-  --card:      rgba(255,255,255,0.03);
-  --card-hover:rgba(255,255,255,0.06);
-  --border:    rgba(255,255,255,0.07);
-  --border2:   rgba(255,255,255,0.12);
-  --fg:        #f0f0ff;
-  --fg2:       #9090b0;
-  --fg3:       #5050708;
-  --accent:    #059669;
-  --accent2:   #10b981;
-  --accent3:   #34d399;
-  --green:     #10b981;
-  --pink:      #ec4899;
-  --glow:      rgba(5,150,105,0.25);
-  --glow2:     rgba(5,150,105,0.08);
+  color-scheme: light dark;
+  --ground: #f3f6f5;
+  --surface: #ffffff;
+  --sunken: #e9eeec;
+  --line: #d5ddda;
+  --ink: #0f1b17;
+  --muted: #53625c;
+  /* Two signals, two colours, everywhere: fit is indigo, sales is green. */
+  --fit: #4a4fd8;
+  --sales: #0b8457;
+  --action: #0f1b17;
+  --on-action: #ffffff;
+  --danger: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0c1110;
+    --surface: #131917;
+    --sunken: #1e2623;
+    --line: #2c3632;
+    --ink: #e8efec;
+    --muted: #9aaaa3;
+    --fit: #7c82f5;
+    --sales: #1fa574;
+    --action: #e8efec;
+    --on-action: #0f1b17;
+    --danger: #ff8a80;
+  }
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  overflow-x: hidden;
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-fit: var(--fit);
+  --color-sales: var(--sales);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 }
 
-/* Background mesh gradient */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(5,150,105,0.15) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(16,185,129,0.08) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
+@layer base {
+  body { background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--fit); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(5,150,105,0.3); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(5,150,105,0.5); }
-
-/* Glass card utility */
-.glass {
-  background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
+/* Side sheets are native dialogs: focus trap, Esc and inert page come free. */
+dialog.sheet {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(100vw, var(--sheet, 30rem));
+  max-width: none;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
+dialog.sheet::backdrop { background: rgb(8 14 12 / 0.45); }
 
-.glass-hover:hover {
-  background: var(--card-hover);
-  border-color: var(--border2);
+input[type="range"].balance {
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--fit) var(--split), var(--sales) var(--split));
 }
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #fff 0%, var(--accent3) 60%, var(--accent2) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glow button */
-.btn-glow {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-  box-shadow: 0 0 24px var(--glow), 0 4px 12px rgba(0,0,0,0.4);
-  transition: box-shadow 0.2s, transform 0.15s, opacity 0.15s;
-}
-.btn-glow:hover:not(:disabled) {
-  box-shadow: 0 0 40px var(--glow), 0 8px 20px rgba(0,0,0,0.4);
-  transform: translateY(-1px);
-}
-.btn-glow:active:not(:disabled) { transform: translateY(0); }
-.btn-glow:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* Score bar animation */
-@keyframes grow {
-  from { width: 0 }
-}
-.score-bar { animation: grow 0.6s cubic-bezier(0.4,0,0.2,1) both; }
-
-/* Fade in cards */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fade-up { animation: fadeUp 0.4s ease both; }
-
-/* Spinner */
-@keyframes spin { to { transform: rotate(360deg); } }
-.spinner {
-  width: 32px; height: 32px;
-  border: 2px solid var(--border2);
-  border-top-color: var(--accent2);
+input[type="range"].balance::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+}
+input[type="range"].balance::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--ink);
 }
 
-/* Chip active glow */
-.chip-active {
-  background: rgba(124,58,237,0.15);
-  border-color: rgba(124,58,237,0.5);
-  color: var(--accent3);
-  box-shadow: 0 0 12px rgba(124,58,237,0.2);
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes sheet-in { from { transform: translateX(32px); opacity: 0; } }
+  .bar, .dot { transition: width 0.3s ease, cx 0.3s ease, cy 0.3s ease, r 0.12s ease; }
 }
-
-/* Input focus ring */
-.input-field {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
-  color: var(--fg);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.input-field::placeholder { color: var(--fg2); opacity: 0.6; }
-.input-field:focus {
-  outline: none;
-  border-color: rgba(5,150,105,0.6);
-  box-shadow: 0 0 0 3px rgba(5,150,105,0.12);
-}
-
-/* Native select dropdown dark styling */
-select.input-field option {
-  background: #0f1117;
-  color: var(--fg);
-}
-
-/* Custom dropdown panel */
-.dropdown-panel {
-  background-color: #0d0d1a !important;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.8);
-}
-.dropdown-option {
-  background-color: transparent;
-  color: var(--fg);
-  width: 100%;
-  text-align: left;
-  padding: 12px 16px;
-  border: none;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.dropdown-option:hover { background-color: rgba(255,255,255,0.06) !important; }
-.dropdown-option.active  { background-color: rgba(5,150,105,0.14) !important; color: var(--accent3); }

@@ -1,2 +1,2 @@
-export { search, searchRRF, initProjectionEngine } from "./projection.js";
-export { normalizeProjectedScore } from "./performance.js";
+export { search, countCreators } from "./search.js";
+export { BRAND_PROFILES } from "./ranking.js";

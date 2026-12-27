@@ -1,39 +1,37 @@
 {
   "name": "vibe2value",
   "version": "1.0.0",
-  "description": "RoCathon Hybrid Search Engine — ranks creators by context + performance",
-  "main": "index.js",
+  "description": "Creator search API: semantic fit and sales record, on PostgreSQL with pgvector",
   "scripts": {
-    "build": "echo 'build skipped'",
-    "start": "node --loader ts-node/esm src/index.ts",
-    "dev": "nodemon --exec \"node --loader ts-node/esm\" src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon --watch src --ext ts --exec \"node --loader ts-node/esm\" src/index.ts",
     "migrate": "node --loader ts-node/esm src/scripts/migrate.ts",
     "seed": "node --loader ts-node/esm src/scripts/seed.ts",
     "search": "node --loader ts-node/esm src/scripts/search.ts",
-    "evaluate": "node --loader ts-node/esm src/scripts/evaluate.ts",
-    "generate-submission": "node --loader ts-node/esm src/scripts/generate_submission.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm --prefix ui test",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "Rohit Manvar",
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@xenova/transformers": "^2.17.2",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "next": "^15.5.9",
-    "openai": "^6.32.0",
     "pg": "^8.20.0",
-    "pgvector": "^0.2.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "@huggingface/transformers": "^4.3.2"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^25.5.0",
     "@types/pg": "^8.18.0",
     "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

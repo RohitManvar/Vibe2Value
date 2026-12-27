@@ -5,3 +5,6 @@ dist/
 .claude/
 *.log
 .next/
+*.tsbuildinfo
+# Embedding model, fetched by ui/scripts/fetch-model.mjs at build time
+ui/models/

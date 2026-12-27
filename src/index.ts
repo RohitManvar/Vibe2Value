@@ -1,12 +1,12 @@
 import express from "express";
 import { SERVER_PORT } from "./config/index.js";
-import { initProjectionEngine } from "./engine/index.js";
+import { countCreators } from "./engine/index.js";
 import routes from "./api/routes.js";
 
 async function main() {
-  console.log("🚀 Vibe2Value Hybrid Search Engine — Starting...\n");
+  console.log("Vibe2Value API starting");
 
-  await initProjectionEngine();
+  console.log(`${await countCreators()} creators in the database.`);
 
   const app = express();
 
@@ -28,7 +28,7 @@ async function main() {
     next();
   });
 
-  app.use(express.json());
+  app.use(express.json({ limit: "16kb" }));
   app.use("/api", routes);
 
   app.get("/", (_req, res) => {
@@ -38,7 +38,6 @@ async function main() {
       status: "running",
       endpoints: {
         search: "POST /api/search",
-        meta:   "GET  /api/meta",
         health: "GET  /api/health",
       },
     });
