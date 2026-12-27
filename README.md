@@ -70,6 +70,8 @@ Then start the UI with `BACKEND_URL=http://localhost:3000 npm run dev`.
 
 </details>
 
+> **Deploying:** Vercel builds this project from the repository root and looks for `next` in the root `package.json` to choose its builder. Keep that dev dependency, and keep its version equal to the one in `ui/`.
+
 ## Data
 
 This is a demo with 685 sample creators: 186 supplied for the RoCathon hackathon and 499 generated for this project. The hackathon profiles have no platform or region. Sales for the generated profiles are estimated. Nothing here describes a real person or account.
