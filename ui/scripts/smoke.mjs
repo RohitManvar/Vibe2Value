@@ -5,11 +5,17 @@
  */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
 const bundle = path.join(import.meta.dirname, "..", ".next", "standalone");
+const bytes = readdirSync(bundle, { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile())
+  .reduce((sum, f) => sum + statSync(path.join(f.parentPath, f.name)).size, 0);
+const megabytes = Math.round(bytes / 1e6);
+assert.ok(megabytes < 230, `bundle is ${megabytes} MB, and Vercel allows 250 MB per function`);
+
 const dir = mkdtempSync(path.join(tmpdir(), "v2v-smoke-"));
 cpSync(bundle, dir, { recursive: true, verbatimSymlinks: true });
 const cwd = existsSync(path.join(dir, "ui")) ? path.join(dir, "ui") : dir;
@@ -35,7 +41,7 @@ try {
   assert.equal(res.status, 200, JSON.stringify(body));
   assert.equal(body.engine, "local");
   assert.ok(body.results.length > 0);
-  console.log(`smoke: ok, ${body.total} matches in ${body.latency_ms}ms on a cold start`);
+  console.log(`smoke: ok, ${body.total} matches in ${body.latency_ms}ms on a cold start, ${megabytes} MB`);
 } finally {
   server.kill();
   rmSync(dir, { recursive: true, force: true });

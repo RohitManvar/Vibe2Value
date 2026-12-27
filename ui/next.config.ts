@@ -13,12 +13,15 @@ const nextConfig: NextConfig = {
       "./node_modules/onnxruntime-common/dist/**/*",
       "./node_modules/onnxruntime-node/package.json",
       "./node_modules/onnxruntime-node/dist/**/*",
-      "./node_modules/onnxruntime-node/bin/napi-v6/linux/x64/*",
+      "./node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1",
+      "./node_modules/onnxruntime-node/bin/napi-v6/linux/x64/onnxruntime_binding.node",
     ],
   },
-  // Keeps the serverless function well under the size limit.
+  // Vercel allows 250 MB per function. On Linux, onnxruntime-node also downloads
+  // about 250 MB of NVIDIA libraries when it is installed; nothing here uses them.
   outputFileTracingExcludes: {
     "/*": [
+      "./node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_*",
       "./node_modules/onnxruntime-node/bin/napi-v6/darwin/**",
       "./node_modules/onnxruntime-node/bin/napi-v6/win32/**",
       "./node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**",
